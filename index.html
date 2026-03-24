@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>战术草图板｜足球训练战术绘制</title>
+    <meta
+      name="description"
+      content="支持 5/7/11 人制切换、拖拽球员摆位、画箭头与橡皮擦的浏览器战术草图板。"
+    />
+    <meta property="og:title" content="战术草图板" />
+    <meta
+      property="og:description"
+      content="浏览器内快速绘制足球战术：摆位、跑位箭头、擦除与清空。"
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="brand__title">战术草图板</div>
+          <div class="brand__subtitle">拖拽球员摆位 · 绘制跑位箭头 · 橡皮擦 · 清空绘图</div>
+        </div>
+      </header>
+
+      <section class="card toolbar" aria-label="工具栏">
+        <div class="toolbar__grid">
+          <div class="group">
+            <div class="label">人数制式</div>
+            <div class="segmented" role="tablist" aria-label="比赛人数制式">
+              <button class="segmented__btn" type="button" data-mode="5" role="tab">
+                5人制
+              </button>
+              <button class="segmented__btn" type="button" data-mode="7" role="tab">
+                7人制
+              </button>
+              <button class="segmented__btn" type="button" data-mode="11" role="tab">
+                11人制
+              </button>
+            </div>
+          </div>
+
+          <div class="group group--grow">
+            <label class="label" for="tacticName">战术名称</label>
+            <input
+              id="tacticName"
+              class="input"
+              type="text"
+              placeholder="输入战术名称…"
+              autocomplete="off"
+              maxlength="40"
+            />
+          </div>
+
+          <div class="group">
+            <div class="label">工具</div>
+            <div class="toolset" role="radiogroup" aria-label="绘图工具">
+              <button class="btn btn--tool" type="button" data-tool="arrow" role="radio">
+                ↗ 画箭头
+              </button>
+              <button class="btn btn--tool" type="button" data-tool="eraser" role="radio">
+                ⌫ 橡皮擦
+              </button>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="label">操作</div>
+            <button id="clearDraw" class="btn btn--danger" type="button">× 清空绘图</button>
+          </div>
+        </div>
+      </section>
+
+      <main class="card board" aria-label="战术草图板">
+        <div id="boardContainer" class="board__container" role="application" aria-label="战术画布">
+          <canvas id="pitchCanvas"></canvas>
+          <canvas id="drawCanvas"></canvas>
+          <div id="playersLayer" class="players" aria-label="球员"></div>
+        </div>
+
+        <div class="status" aria-label="状态栏">
+          <div id="statusText" class="status__text"></div>
+          <div class="legend" aria-label="图例">
+            <span class="pill pill--home">主队 蓝</span>
+            <span class="pill pill--away">客队 红</span>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
+
